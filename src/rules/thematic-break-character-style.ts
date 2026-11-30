@@ -81,16 +81,17 @@ export default createRule<[{ style?: "-" | "*" | "_" }?]>(
                     line: sourceCode.getLoc(node).start.line,
                     column: 1,
                   });
-                  const source = sourceCode.text;
-                  let rangeStart = lineStartIndex;
-                  if (source[rangeStart - 1] === "\n") rangeStart--;
-                  if (source[rangeStart - 1] === "\r") rangeStart--;
-                  const eol = source.slice(rangeStart, lineStartIndex) || "\n";
-                  const prefix = source.slice(lineStartIndex, range[0]);
-                  return fixer.replaceTextRange(
-                    [rangeStart, range[1]],
-                    `${eol}${prefix.replace(/[\t ]+$/u, "")}${eol}${prefix}${rep}`,
+                  const prefix = sourceCode.text.slice(
+                    lineStartIndex,
+                    range[0],
                   );
+                  return [
+                    fixer.insertTextBeforeRange(
+                      [lineStartIndex, lineStartIndex],
+                      `${prefix.trimEnd()}\n`,
+                    ),
+                    fixer.replaceTextRange(range, rep),
+                  ];
                 }
                 return fixer.replaceTextRange(range, rep);
               },
