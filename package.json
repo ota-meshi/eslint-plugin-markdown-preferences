@@ -140,5 +140,8 @@
   },
   "publishConfig": {
     "access": "public"
+  },
+  "overrides": {
+    "vite": "^7.3.8"
   }
 }
