@@ -1,5 +1,11 @@
 # eslint-plugin-markdown-preferences
 
+## 0.44.1
+
+### Patch Changes
+
+- [#343](https://github.com/ota-meshi/eslint-plugin-markdown-preferences/pull/343) [`37637ad`](https://github.com/ota-meshi/eslint-plugin-markdown-preferences/commit/37637adcc158caaf772abf92a694f7b33059f4be) Thanks [@tlq5l](https://github.com/tlq5l)! - fix(thematic-break-character-style): insert a blank line before the break when fixing to `---` right after a paragraph, so it stays a thematic break instead of becoming a setext heading underline (skipped inside list items, where a blank line would make the list loose)
+
 ## 0.44.0
 
 ### Minor Changes
