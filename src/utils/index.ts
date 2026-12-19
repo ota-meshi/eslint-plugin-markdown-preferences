@@ -1,5 +1,7 @@
 /* eslint @typescript-eslint/no-explicit-any: off -- util */
 import type { PartialRuleModule, RuleModule, RuleContext } from "../types.js";
+import type { ExtendedMarkdownSourceCode } from "../language/extended-markdown-language.ts";
+import { repairMissingPositions } from "./missing-position.ts";
 
 /**
  * Define the rule.
@@ -21,6 +23,9 @@ export function createRule<O extends any[]>(
       },
     },
     create(context: RuleContext<O>) {
+      repairMissingPositions(
+        context.sourceCode as unknown as ExtendedMarkdownSourceCode,
+      );
       return rule.create(context);
     },
   };
